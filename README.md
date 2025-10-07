@@ -1,5 +1,4 @@
-# Simple_WS_chat
-# Flask WebSocket Chat
+# Simple Flask WebSocket Chat
 
 A lightweight real-time chat application built with **Flask** and **Flask-SocketIO**, enabling messaging between two browsers or devices on the same Wi-Fi network.  
 
