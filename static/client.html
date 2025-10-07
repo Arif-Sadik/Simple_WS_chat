@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>WebSocket Chat</title>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+  </head>
+  <body>
+    <h2>Chat Demo</h2>
+    <input id="msg" placeholder="Type message..." />
+    <button onclick="sendMsg()">Send</button>
+    <pre id="log"></pre>
+
+    <script>
+      const socket = io("http://127.0.0.1:5000");
+
+      socket.on("connect", () => {
+        document.getElementById("log").innerText += "✅ Connected!\n";
+      });
+
+      socket.on("message", (msg) => {
+        document.getElementById("log").innerText += "💬 " + msg + "\n";
+      });
+
+      function sendMsg() {
+        const text = document.getElementById("msg").value;
+        socket.send(text);
+        document.getElementById("msg").value = "";
+      }
+    </script>
+  </body>
+</html>
